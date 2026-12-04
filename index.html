@@ -208,7 +208,7 @@
                             <i data-lucide="shirt" class="w-6 h-6"></i>
                         </div>
                         <h3 class="font-serif text-lg font-semibold text-white">02. Clothes</h3>
-                        <p class="text-xs text-stone-400 mt-1">Casual Pret, Formals & Festive</p>
+                        <p class="text-xs text-stone-400 mt-1">Pakistani Pret, Bridal & Formals</p>
                     </a>
 
                     <a href="#section-light-jewellery" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all backdrop-blur-sm">
@@ -237,7 +237,7 @@
             <!-- Filter Pills -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="category-tabs">
                 <button data-filter="all" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
-                    All Portions (16)
+                    All Portions (20)
                 </button>
                 <button data-filter="shoes" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
                     Shoes Portion
@@ -299,10 +299,10 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-stone-200 gap-2">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-md">Portion 02 • Apparel</span>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Clothes & Couture</h2>
-                    <p class="text-stone-500 text-sm mt-1">Tailored blazers, embroidered festive ensembles, and luxury casual wear.</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Pakistani Dresses & Couture</h2>
+                    <p class="text-stone-500 text-sm mt-1">Lawn kameez sets, chikankari kurtas, bridal lehengas, and formal sherwani-style dresses.</p>
                 </div>
-                <span class="text-xs font-medium text-stone-400" id="count-clothes">4 Items</span>
+                <span class="text-xs font-medium text-stone-400" id="count-clothes">8 Items</span>
             </div>
             <div id="grid-clothes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </section>
@@ -550,7 +550,7 @@
                 description: 'Traditional artisan-crafted emerald velvet khussa embellished with antique gold dabka and resham threadwork.'
             },
 
-            // --- PORTION 2: CLOTHES ---
+            // --- PORTION 2: CLOTHES (PAKISTANI DRESSES) ---
             {
                 id: 'cl-1', portion: 'clothes', portionLabel: 'Clothes',
                 title: 'Ivory Silk Embroidered 3-Piece Suit', pricePKR: 16500, rating: 4.9, reviews: 53,
@@ -558,7 +558,7 @@
                 icon: 'shirt', iconColor: 'text-brand-700',
                 image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Select Size', specs: ['XS', 'S', 'M', 'L', 'XL'],
-                description: 'Pure raw-silk tunic featuring intricate tonal thread embroidery, paired with tailored straight trousers and an organza scalloped dupatta.'
+                description: 'Pure raw-silk kameez featuring intricate tonal thread embroidery, paired with tailored straight trousers and an organza scalloped dupatta.'
             },
             {
                 id: 'cl-2', portion: 'clothes', portionLabel: 'Clothes',
@@ -585,7 +585,43 @@
                 icon: 'sparkles', iconColor: 'text-rose-800',
                 image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Select Size', specs: ['S', 'M', 'L'],
-                description: 'Plush micro-velvet ensemble accented with heritage tila borders on the neckline and cuffs, complete with a matching shawl.'
+                description: 'Plush micro-velvet kurta accented with heritage tila borders on the neckline and cuffs, complete with a matching shawl.'
+            },
+            {
+                id: 'cl-5', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Pakistani Lawn Kameez & Cambric Shalwar', pricePKR: 5400, rating: 4.8, reviews: 142,
+                badge: 'Lawn Season', gradient: 'from-sky-100 via-indigo-50 to-rose-50',
+                icon: 'flower-2', iconColor: 'text-sky-700',
+                image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80',
+                specLabel: 'Select Size', specs: ['S', 'M', 'L', 'XL'],
+                description: 'Breezy printed lawn kameez with a straight-cut silhouette, paired with a soft cambric shalwar and a chiffon dupatta with lace edging.'
+            },
+            {
+                id: 'cl-6', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Chikankari Hand-Embroidered Kurta', pricePKR: 9800, rating: 4.9, reviews: 76,
+                badge: 'Lucknowi Craft', gradient: 'from-stone-100 via-white to-amber-50',
+                icon: 'shirt', iconColor: 'text-stone-700',
+                image: 'https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=800&q=80',
+                specLabel: 'Select Size', specs: ['S', 'M', 'L', 'XL'],
+                description: 'Fine cotton-voile kurta hand-worked in classic white chikankari threadwork with a flared hem and matching trousers.'
+            },
+            {
+                id: 'cl-7', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Embroidered Pakistani Bridal Lehenga', pricePKR: 74500, rating: 5.0, reviews: 21,
+                badge: 'Bridal Couture', gradient: 'from-rose-300 via-pink-100 to-amber-100',
+                icon: 'crown', iconColor: 'text-rose-800',
+                image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80',
+                specLabel: 'Select Size', specs: ['S', 'M', 'L'],
+                description: 'Heavily embroidered bridal lehenga in deep maroon net with zardozi and dabka work, a fitted choli, and a sheer embroidered dupatta.'
+            },
+            {
+                id: 'cl-8', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Men\'s Ivory Sherwani-Style Achkan', pricePKR: 34500, rating: 4.9, reviews: 36,
+                badge: 'Formal Wear', gradient: 'from-stone-200 via-amber-50 to-stone-300',
+                icon: 'shirt', iconColor: 'text-stone-800',
+                image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+                specLabel: 'Select Size', specs: ['38', '40', '42', '44'],
+                description: 'Tailored ivory achkan with fine gold thread motifs, a structured fit, and a matching churidar for weddings and formal Nikah events.'
             },
 
             // --- PORTION 3: LIGHT JEWELLERY ---
@@ -713,7 +749,7 @@
         /**
          * Returns markup for a product photo. The photo covers the whole area
          * and, if it fails to load, the gradient + icon fallback is revealed.
-         * The fallback is hidden behind the image so no empty box is shown.
+         * The fallback sits behind the image so no empty box is ever shown.
          */
         function productMediaHTML(product, sizeClasses = '') {
             return `
