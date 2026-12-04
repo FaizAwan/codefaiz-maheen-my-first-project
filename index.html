@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA Luxe | Shoes, Apparel & Fine Jewellery</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fbf8f3',
+                            100: '#f5efe4',
+                            200: '#eadcc6',
+                            300: '#dcc29e',
+                            400: '#cda473',
+                            500: '#c28c53',
+                            600: '#b47644',
+                            700: '#965d39',
+                            800: '#7a4c33',
+                            900: '#643f2c',
+                        },
+                        obsidian: '#121214'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for sleek look */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Subtle card hover elevation */
+        .product-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-card:hover { transform: translateY(-4px); }
+
+        /* Hide scrollbar on horizontal category tabs */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Modal entrance animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.2s ease-out; }
+
+        /* Clamp text helpers */
+        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-obsidian text-stone-200 text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
+        <span>Complimentary Express Delivery on orders above <strong class="text-brand-300" id="promo-threshold">Rs. 10,000</strong> • Curated Luxury Collections</span>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-obsidian text-brand-300 flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:bg-brand-700 group-hover:text-white transition-colors">
+                        A
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-obsidian block leading-none">AURA</span>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-medium block mt-0.5">Boutique</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Quick Jump Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-600">
+                    <a href="#section-shoes" class="hover:text-obsidian transition-colors py-1">Shoes</a>
+                    <a href="#section-clothes" class="hover:text-obsidian transition-colors py-1">Clothes</a>
+                    <a href="#section-light-jewellery" class="hover:text-obsidian transition-colors py-1 flex items-center gap-1.5">
+                        <span>Light Jewellery</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    </a>
+                    <a href="#section-heavy-jewellery" class="hover:text-obsidian transition-colors py-1 flex items-center gap-1.5">
+                        <span>Heavy Jewellery</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                    </a>
+                </nav>
+
+                <!-- Search, Currency & Cart Actions -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end max-w-md">
+                    <!-- Search Input -->
+                    <div class="relative flex-1 sm:w-56 md:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input
+                            type="text"
+                            id="search-input"
+                            placeholder="Search shoes, bridal, lawn..."
+                            class="w-full pl-9 pr-8 py-2 bg-stone-100 border border-transparent focus:bg-white focus:border-brand-500 rounded-full text-sm outline-none transition-all placeholder:text-stone-400"
+                        >
+                        <button id="clear-search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 p-0.5" title="Clear search">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Currency Toggle -->
+                    <button
+                        id="currency-toggle"
+                        class="px-3 py-2 rounded-full bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700 transition-colors shrink-0 border border-stone-200/60"
+                        title="Switch Currency (PKR / USD)"
+                    >
+                        PKR (Rs.)
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button
+                        id="open-cart-btn"
+                        class="relative p-2.5 rounded-full bg-obsidian text-white hover:bg-brand-800 transition-colors shrink-0 shadow-sm"
+                        aria-label="Open Shopping Cart"
+                    >
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-brand-500 text-white text-[11px] font-bold flex items-center justify-center shadow">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="relative overflow-hidden bg-obsidian text-white">
+        <!-- Ambient Decorative Gradients -->
+        <div class="absolute inset-0 opacity-30 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-brand-600 blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-[30rem] h-[30rem] rounded-full bg-rose-900/60 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-brand-200 text-xs font-medium tracking-wider uppercase">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>2026 Signature Collection</span>
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight">
+                        Elevate Every Step, <br>
+                        <span class="text-brand-300 italic font-normal">Adorn Every Moment.</span>
+                    </h1>
+                    <p class="text-stone-300 text-base sm:text-lg max-w-xl leading-relaxed">
+                        Discover four curated worlds under one roof—handcrafted footwear, contemporary & festive apparel, minimalist everyday jewellery, and opulent bridal heirlooms.
+                    </p>
+
+                    <!-- Quick Section Jump Buttons -->
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <a href="#section-shoes" class="px-5 py-3 rounded-xl bg-white text-obsidian font-semibold text-sm hover:bg-brand-100 transition-all flex items-center gap-2 shadow-sm">
+                            <span>Shop Shoes</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#section-clothes" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium text-sm transition-all">
+                            Clothes
+                        </a>
+                        <a href="#section-light-jewellery" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-medium text-sm transition-all">
+                            Light Jewellery
+                        </a>
+                        <a href="#section-heavy-jewellery" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition-all shadow-sm">
+                            Heavy Bridal Jewellery
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Showcase Cards (4 Portions Overview) -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3.5 sm:gap-4">
+                    <a href="#section-shoes" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all backdrop-blur-sm">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i data-lucide="footprints" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-white">01. Shoes</h3>
+                        <p class="text-xs text-stone-400 mt-1">Heels, Loafers & Urban Sneakers</p>
+                    </a>
+
+                    <a href="#section-clothes" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all backdrop-blur-sm">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i data-lucide="shirt" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-white">02. Clothes</h3>
+                        <p class="text-xs text-stone-400 mt-1">Casual Pret, Formals & Festive</p>
+                    </a>
+
+                    <a href="#section-light-jewellery" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all backdrop-blur-sm">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i data-lucide="gem" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-white">03. Light Jewellery</h3>
+                        <p class="text-xs text-stone-400 mt-1">Dainty Chains, Studs & Rings</p>
+                    </a>
+
+                    <a href="#section-heavy-jewellery" class="group p-5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-all backdrop-blur-sm">
+                        <div class="w-11 h-11 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                            <i data-lucide="crown" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-white">04. Heavy Jewellery</h3>
+                        <p class="text-xs text-stone-400 mt-1">Bridal Chokers, Jhumkas & Sets</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Category Filter & Sort Toolbar -->
+    <div class="bg-white border-b border-stone-200 sticky top-16 sm:top-20 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="category-tabs">
+                <button data-filter="all" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
+                    All Portions (16)
+                </button>
+                <button data-filter="shoes" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
+                    Shoes Portion
+                </button>
+                <button data-filter="clothes" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
+                    Clothes Portion
+                </button>
+                <button data-filter="light-jewellery" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
+                    Light Jewellery
+                </button>
+                <button data-filter="heavy-jewellery" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
+                    Heavy Jewellery
+                </button>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                <label for="sort-select" class="text-xs text-stone-500 font-medium">Sort by:</label>
+                <select id="sort-select" class="bg-stone-100 border border-stone-200 rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium text-stone-800 outline-none focus:border-brand-500">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating">Top Rated</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Storefront Content: Dedicated Portions -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16" id="storefront-main">
+
+        <!-- Empty Search State (Hidden by default) -->
+        <div id="empty-search-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-stone-200">
+            <div class="w-16 h-16 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-obsidian">No matching items found</h3>
+            <p class="text-stone-500 text-sm mt-1 max-w-md mx-auto">We couldn't find any products matching your search or filter criteria. Try resetting your filters.</p>
+            <button id="reset-filters-btn" class="mt-5 px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-medium hover:bg-brand-700 transition-colors">
+                Show All Products
+            </button>
+        </div>
+
+        <!-- PORTION 1: SHOES -->
+        <section id="section-shoes" data-portion="shoes" class="portion-section scroll-mt-36">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-stone-200 gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100/80 px-2.5 py-1 rounded-md">Portion 01 • Footwear</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Shoes Collection</h2>
+                    <p class="text-stone-500 text-sm mt-1">Handcrafted leather loafers, stilettos, and breathable everyday sneakers.</p>
+                </div>
+                <span class="text-xs font-medium text-stone-400" id="count-shoes">4 Items</span>
+            </div>
+            <div id="grid-shoes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- PORTION 2: CLOTHES -->
+        <section id="section-clothes" data-portion="clothes" class="portion-section scroll-mt-36">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-stone-200 gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-800 bg-emerald-100/80 px-2.5 py-1 rounded-md">Portion 02 • Apparel</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Clothes & Couture</h2>
+                    <p class="text-stone-500 text-sm mt-1">Tailored blazers, embroidered festive ensembles, and luxury casual wear.</p>
+                </div>
+                <span class="text-xs font-medium text-stone-400" id="count-clothes">4 Items</span>
+            </div>
+            <div id="grid-clothes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- PORTION 3: LIGHT JEWELLERY -->
+        <section id="section-light-jewellery" data-portion="light-jewellery" class="portion-section scroll-mt-36">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-stone-200 gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-sky-800 bg-sky-100/80 px-2.5 py-1 rounded-md">Portion 03 • Minimalist Fine Wear</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Light Jewellery</h2>
+                    <p class="text-stone-500 text-sm mt-1">Featherlight 18k gold-plated chains, solitaire studs, and stackable everyday rings.</p>
+                </div>
+                <span class="text-xs font-medium text-stone-400" id="count-light-jewellery">4 Items</span>
+            </div>
+            <div id="grid-light-jewellery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+        <!-- PORTION 4: HEAVY JEWELLERY -->
+        <section id="section-heavy-jewellery" data-portion="heavy-jewellery" class="portion-section scroll-mt-36">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-stone-200 gap-2">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-rose-800 bg-rose-100/80 px-2.5 py-1 rounded-md">Portion 04 • Bridal & Heritage</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Heavy Jewellery</h2>
+                    <p class="text-stone-500 text-sm mt-1">Grand Kundan chokers, polki bridal sets, statement jhumkas, and heirloom kadas.</p>
+                </div>
+                <span class="text-xs font-medium text-stone-400" id="count-heavy-jewellery">4 Items</span>
+            </div>
+            <div id="grid-heavy-jewellery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </section>
+
+    </main>
+
+    <!-- Trust & Service Guarantees Banner -->
+    <section class="bg-stone-100 border-t border-stone-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="flex items-start gap-3.5 p-4 bg-white rounded-2xl border border-stone-200/70">
+                <div class="p-2.5 rounded-xl bg-brand-100 text-brand-700 shrink-0">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm text-obsidian">Certified Craftsmanship</h4>
+                    <p class="text-xs text-stone-500 mt-1">Authentic hallmarks on all light & heavy jewellery pieces.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 bg-white rounded-2xl border border-stone-200/70">
+                <div class="p-2.5 rounded-xl bg-brand-100 text-brand-700 shrink-0">
+                    <i data-lucide="truck" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm text-obsidian">Insured Nationwide Delivery</h4>
+                    <p class="text-xs text-stone-500 mt-1">Tamper-proof luxury packaging delivered to your doorstep.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 bg-white rounded-2xl border border-stone-200/70">
+                <div class="p-2.5 rounded-xl bg-brand-100 text-brand-700 shrink-0">
+                    <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm text-obsidian">14-Day Easy Exchange</h4>
+                    <p class="text-xs text-stone-500 mt-1">Hassle-free size swaps for shoes and apparel collections.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 bg-white rounded-2xl border border-stone-200/70">
+                <div class="p-2.5 rounded-xl bg-brand-100 text-brand-700 shrink-0">
+                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm text-obsidian">Bridal & Styling Concierge</h4>
+                    <p class="text-xs text-stone-500 mt-1">Dedicated assistance for matching outfits with heavy sets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian text-stone-400 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-serif text-lg font-bold">A</div>
+                <div>
+                    <span class="font-serif text-lg font-bold text-white block leading-none">AURA Luxe</span>
+                    <span class="text-xs text-stone-500">Shoes • Clothes • Light & Heavy Jewellery</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs">
+                <a href="#section-shoes" class="hover:text-white transition-colors">Shoes</a>
+                <a href="#section-clothes" class="hover:text-white transition-colors">Clothes</a>
+                <a href="#section-light-jewellery" class="hover:text-white transition-colors">Light Jewellery</a>
+                <a href="#section-heavy-jewellery" class="hover:text-white transition-colors">Heavy Jewellery</a>
+            </div>
+            <p class="text-xs text-stone-500">© 2026 AURA Luxe Boutique. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- QUICK VIEW MODAL -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-stone-200 animate-fadeIn relative">
+            <button id="close-qv-btn" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-stone-100 text-stone-700 flex items-center justify-center shadow-sm border border-stone-200 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="qv-content" class="grid md:grid-cols-2"></div>
+        </div>
+    </div>
+
+    <!-- SHOPPING CART SLIDE-OVER DRAWER -->
+    <div id="cart-drawer-overlay" class="fixed inset-0 z-50 hidden bg-obsidian/60 backdrop-blur-sm transition-opacity">
+        <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col justify-between transform transition-transform duration-300 translate-x-full">
+
+            <!-- Cart Header -->
+            <div class="p-5 sm:p-6 border-b border-stone-200 flex items-center justify-between bg-stone-50">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-700"></i>
+                    <h3 class="font-serif text-xl font-bold text-obsidian">Your Shopping Bag</h3>
+                    <span id="drawer-count" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-100 text-brand-800">0</span>
+                </div>
+                <button id="close-cart-btn" class="p-2 rounded-full hover:bg-stone-200 text-stone-600 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4"></div>
+
+            <!-- Cart Footer & Checkout Summary -->
+            <div id="cart-footer" class="p-5 sm:p-6 border-t border-stone-200 bg-stone-50 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-stone-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-medium text-obsidian">Rs. 0</span>
+                    </div>
+                    <div class="flex justify-between text-stone-600">
+                        <span>Insured Delivery</span>
+                        <span id="cart-shipping" class="font-medium text-emerald-700">Free</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-obsidian pt-2 border-t border-stone-200">
+                        <span>Total</span>
+                        <span id="cart-total">Rs. 0</span>
+                    </div>
+                </div>
+
+                <button id="checkout-btn" class="w-full py-3.5 px-6 rounded-xl bg-obsidian hover:bg-brand-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span>Proceed to Checkout</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT / ORDER CONFIRMATION MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative">
+            <button id="close-checkout-btn" class="absolute top-4 right-4 p-2 rounded-full hover:bg-stone-100 text-stone-500">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Checkout Form View -->
+            <form id="checkout-form" class="space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Express Order</span>
+                    <h3 class="font-serif text-2xl font-bold text-obsidian mt-0.5">Delivery Details</h3>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name</label>
+                    <input type="text" required placeholder="e.g., Ayesha Khan" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Phone Number</label>
+                    <input type="tel" required placeholder="e.g., +92 300 1234567" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Shipping Address</label>
+                    <textarea required rows="2" placeholder="House/Street, Sector/Block, City" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none"></textarea>
+                </div>
+                <div class="p-3 rounded-xl bg-stone-100 flex items-center justify-between text-sm">
+                    <span class="text-stone-600 font-medium">Payment Method:</span>
+                    <span class="font-semibold text-obsidian">Cash on Delivery (COD)</span>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-colors shadow-md">
+                    Confirm Order (<span id="confirm-order-total">Rs. 0</span>)
+                </button>
+            </form>
+
+            <!-- Order Success View (Hidden initially) -->
+            <div id="order-success-view" class="hidden text-center py-4 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-obsidian">Order Confirmed!</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">
+                    Thank you for shopping with <strong>AURA Luxe</strong>. Your order <span id="order-id-display" class="font-mono font-bold text-obsidian">#AUR-8492</span> has been placed and is being prepared with care.
+                </p>
+                <button id="continue-shopping-btn" class="w-full py-3 rounded-xl bg-obsidian text-white font-semibold text-sm hover:bg-brand-700 transition-colors">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. PRODUCT CATALOG DATA (4 DEDICATED PORTIONS)
+        // ==========================================
+        const PRODUCTS = [
+            // --- PORTION 1: SHOES ---
+            {
+                id: 'sh-1', portion: 'shoes', portionLabel: 'Shoes',
+                title: 'Verona Suede Penny Loafers', pricePKR: 8500, rating: 4.8, reviews: 42,
+                badge: 'Bestseller', gradient: 'from-amber-100 via-orange-50 to-stone-200',
+                icon: 'footprints', iconColor: 'text-amber-800',
+                specLabel: 'Available Sizes (EU)', specs: ['39', '40', '41', '42', '43'],
+                description: 'Hand-stitched Italian suede loafers featuring memory-foam insoles and flexible rubber outsoles for effortless all-day sophistication.'
+            },
+            {
+                id: 'sh-2', portion: 'shoes', portionLabel: 'Shoes',
+                title: 'Aurelia Crystal Block Heels', pricePKR: 11200, rating: 4.9, reviews: 67,
+                badge: 'Evening Edit', gradient: 'from-rose-100 via-amber-50 to-stone-100',
+                icon: 'sparkles', iconColor: 'text-rose-700',
+                specLabel: 'Available Sizes (EU)', specs: ['36', '37', '38', '39', '40'],
+                description: 'Champagne-gold metallic heels adorned with delicate crystal straps and a stable 2.5-inch architectural block heel.'
+            },
+            {
+                id: 'sh-3', portion: 'shoes', portionLabel: 'Shoes',
+                title: 'CloudStride Minimalist Sneakers', pricePKR: 7400, rating: 4.7, reviews: 89,
+                badge: 'Everyday', gradient: 'from-slate-200 via-zinc-100 to-stone-200',
+                icon: 'footprints', iconColor: 'text-slate-700',
+                specLabel: 'Available Sizes (EU)', specs: ['38', '39', '40', '41', '42', '44'],
+                description: 'Ultra-lightweight full-grain vegan leather sneakers engineered with breathable knit lining and cushioned arch support.'
+            },
+            {
+                id: 'sh-4', portion: 'shoes', portionLabel: 'Shoes',
+                title: 'Zari Embroidered Velvet Khussa', pricePKR: 5800, rating: 4.9, reviews: 114,
+                badge: 'Festive Craft', gradient: 'from-emerald-100 via-teal-50 to-amber-100',
+                icon: 'crown', iconColor: 'text-emerald-800',
+                specLabel: 'Available Sizes (EU)', specs: ['36', '37', '38', '39', '40', '41'],
+                description: 'Traditional artisan-crafted emerald velvet khussa embellished with antique gold dabka and resham threadwork.'
+            },
+
+            // --- PORTION 2: CLOTHES ---
+            {
+                id: 'cl-1', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Ivory Silk Embroidered 3-Piece Suit', pricePKR: 16500, rating: 4.9, reviews: 53,
+                badge: 'Festive Pret', gradient: 'from-amber-50 via-stone-100 to-orange-100',
+                icon: 'shirt', iconColor: 'text-brand-700',
+                specLabel: 'Select Size', specs: ['XS', 'S', 'M', 'L', 'XL'],
+                description: 'Pure raw-silk tunic featuring intricate tonal thread embroidery, paired with tailored straight trousers and an organza scalloped dupatta.'
+            },
+            {
+                id: 'cl-2', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Tailored Charcoal Linen Blazer', pricePKR: 12800, rating: 4.7, reviews: 31,
+                badge: 'Smart Formal', gradient: 'from-slate-200 via-stone-200 to-zinc-300',
+                icon: 'shirt', iconColor: 'text-slate-800',
+                specLabel: 'Select Size', specs: ['S', 'M', 'L', 'XL'],
+                description: 'Structured single-breasted blazer woven from breathable European linen-cotton blend with horn buttons and satin lining.'
+            },
+            {
+                id: 'cl-3', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Botanical Block-Print Lawn Co-ord', pricePKR: 6900, rating: 4.8, reviews: 95,
+                badge: 'Summer Casual', gradient: 'from-emerald-100 via-lime-50 to-stone-100',
+                icon: 'flower-2', iconColor: 'text-emerald-700',
+                specLabel: 'Select Size', specs: ['XS', 'S', 'M', 'L'],
+                description: 'Relaxed-fit two-piece printed cotton-lawn ensemble designed for effortless daytime comfort and crisp elegance.'
+            },
+            {
+                id: 'cl-4', portion: 'clothes', portionLabel: 'Clothes',
+                title: 'Crimson Velvet Evening Shawl & Kurta', pricePKR: 21500, rating: 5.0, reviews: 28,
+                badge: 'Luxury Couture', gradient: 'from-rose-200 via-red-100 to-amber-100',
+                icon: 'sparkles', iconColor: 'text-rose-800',
+                specLabel: 'Select Size', specs: ['S', 'M', 'L'],
+                description: 'Plush micro-velvet ensemble accented with heritage tila borders on the neckline and cuffs, complete with a matching shawl.'
+            },
+
+            // --- PORTION 3: LIGHT JEWELLERY ---
+            {
+                id: 'lj-1', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
+                title: 'Dainty 18K Gold Solitaire Pendant Chain', pricePKR: 4200, rating: 4.9, reviews: 128,
+                badge: 'Everyday Minimal', gradient: 'from-sky-100 via-blue-50 to-amber-50',
+                icon: 'gem', iconColor: 'text-sky-700',
+                specLabel: 'Weight & Finish', specs: ['3.2g • 18K Gold Vermeil', 'Water-Resistant'],
+                description: 'Featherlight 16-inch cable chain suspending a bezel-set cubic zirconia solitaire. Hypoallergenic and tarnish-resistant for daily wear.'
+            },
+            {
+                id: 'lj-2', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
+                title: 'Freshwater Pearl Drop Huggie Hoops', pricePKR: 3600, rating: 4.8, reviews: 84,
+                badge: 'Office Chic', gradient: 'from-indigo-50 via-sky-50 to-stone-100',
+                icon: 'circle-dot', iconColor: 'text-indigo-700',
+                specLabel: 'Weight & Finish', specs: ['4.1g Pair • Sterling Base', 'Detachable Pearls'],
+                description: 'Delicate click-top gold huggies paired with luminous natural baroque pearls that can be worn two ways.'
+            },
+            {
+                id: 'lj-3', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
+                title: 'Celestial Starburst Stackable Ring Trio', pricePKR: 3900, rating: 4.7, reviews: 61,
+                badge: 'Set of 3', gradient: 'from-amber-100 via-yellow-50 to-sky-50',
+                icon: 'sparkles', iconColor: 'text-amber-600',
+                specLabel: 'Ring Size', specs: ['US 6', 'US 7', 'US 8'],
+                description: 'Three ultra-slim 1.5mm bands studded with micro-pavé crystals designed to be worn solo or stacked together.'
+            },
+            {
+                id: 'lj-4', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
+                title: 'Sleek Clover Tennis Link Bracelet', pricePKR: 4800, rating: 4.9, reviews: 73,
+                badge: 'Gift Favorite', gradient: 'from-teal-50 via-sky-100 to-stone-100',
+                icon: 'gem', iconColor: 'text-teal-700',
+                specLabel: 'Weight & Length', specs: ['5.0g • Adjustable 6.5"-7.5"'],
+                description: 'Minimalist mother-of-pearl clover motifs linked along a fine gold-plated chain with an adjustable slider clasp.'
+            },
+
+            // --- PORTION 4: HEAVY JEWELLERY ---
+            {
+                id: 'hj-1', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
+                title: 'Maharani Jadau Kundan Bridal Choker Set', pricePKR: 48500, rating: 5.0, reviews: 39,
+                badge: 'Bridal Heirloom', gradient: 'from-rose-200 via-amber-100 to-orange-100',
+                icon: 'crown', iconColor: 'text-rose-800',
+                specLabel: 'Set Includes & Weight', specs: ['Choker + Jhumkas + Tikka', '145g Heritage Brass-Gold'],
+                description: 'Regal handcrafted Kundan choker featuring uncut glass polki stones, emerald beads, and matching chandbali jhumkas with maang tikka.'
+            },
+            {
+                id: 'hj-2', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
+                title: 'Nizam Hyderabadi Satlada Pearl Haar', pricePKR: 39000, rating: 4.9, reviews: 24,
+                badge: 'Royal Heritage', gradient: 'from-amber-200 via-rose-100 to-stone-200',
+                icon: 'crown', iconColor: 'text-amber-900',
+                specLabel: 'Set Includes & Weight', specs: ['7-Layer Necklace + Earrings', '128g Hand-Strung'],
+                description: 'Opulent seven-tiered Basra-finish pearl haar accented with ruby-emerald navratan side plaques for grand wedding festivities.'
+            },
+            {
+                id: 'hj-3', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
+                title: 'Antique Gold Polki Peacock Kadas (Pair)', pricePKR: 26500, rating: 4.8, reviews: 47,
+                badge: 'Statement Bangles', gradient: 'from-orange-200 via-amber-100 to-rose-100',
+                icon: 'circle-dot', iconColor: 'text-orange-800',
+                specLabel: 'Bangle Size', specs: ['2.4 (Small)', '2.6 (Medium)', '2.8 (Large)'],
+                description: 'Heavy screw-clasp bridal kadas sculpted with twin peacock motifs, meenakari enamel detailing, and antique matte gold polish.'
+            },
+            {
+                id: 'hj-4', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
+                title: 'Sheeshmahal Oversized Saharay Jhumkas', pricePKR: 18900, rating: 4.9, reviews: 58,
+                badge: 'Festive Statement', gradient: 'from-pink-200 via-rose-100 to-amber-100',
+                icon: 'sparkles', iconColor: 'text-pink-800',
+                specLabel: 'Weight & Support', specs: ['62g Pair • Triple-Tier Pearl Saharay'],
+                description: 'Dramatic dome jhumkas cascading with multi-strand pearl ear-chains (saharay) that distribute weight comfortably across the hair.'
+            }
+        ];
+
+        const PORTIONS = ['shoes', 'clothes', 'light-jewellery', 'heavy-jewellery'];
+        const CART_STORAGE_KEY = 'aura_luxe_cart';
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        const state = {
+            currency: 'PKR',        // 'PKR' or 'USD'
+            exchangeRate: 278,      // 1 USD = 278 PKR
+            activeFilter: 'all',
+            searchQuery: '',
+            sortBy: 'featured',
+            cart: loadCart()        // [{ productId, qty, selectedSpec }]
+        };
+
+        let selectedQuickViewSpec = '';
+
+        // ==========================================
+        // 3. HELPERS
+        // ==========================================
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPrice(pkrAmount) {
+            if (state.currency === 'PKR') {
+                return 'Rs. ' + pkrAmount.toLocaleString('en-PK');
+            }
+            const usd = pkrAmount / state.exchangeRate;
+            return '$' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function getProduct(id) {
+            return PRODUCTS.find(p => p.id === id);
+        }
+
+        function refreshIcons() {
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function loadCart() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
+                if (!Array.isArray(saved)) return [];
+                // Keep only items whose product still exists
+                return saved.filter(item => getProduct(item.productId));
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success'
+                ? 'bg-obsidian text-white border-stone-700'
+                : 'bg-rose-700 text-white border-rose-600';
+            toast.className = `${bgClass} border px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-4 opacity-0`;
+            toast.innerHTML = `
+                <i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-4 h-4 text-brand-300 shrink-0"></i>
+                <span>${escapeHTML(message)}</span>
+            `;
+            container.appendChild(toast);
+            refreshIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 2600);
+        }
+
+        // ==========================================
+        // 4. RENDERING: FILTER TABS
+        // ==========================================
+        function updateFilterTabStyles() {
+            document.querySelectorAll('.filter-tab').forEach(t => {
+                const isActive = t.dataset.filter === state.activeFilter;
+                t.classList.toggle('bg-obsidian', isActive);
+                t.classList.toggle('text-white', isActive);
+                t.classList.toggle('font-semibold', isActive);
+                t.classList.toggle('bg-stone-100', !isActive);
+                t.classList.toggle('text-stone-700', !isActive);
+                t.classList.toggle('font-medium', !isActive);
+                t.classList.toggle('hover:bg-stone-200', !isActive);
+            });
+        }
+
+        // ==========================================
+        // 5. RENDERING: PRODUCT CARDS BY PORTION
+        // ==========================================
+        function productCardHTML(product) {
+            return `
+                <article class="product-card bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-xl flex flex-col justify-between group">
+                    <div>
+                        <!-- Visual Card Header -->
+                        <div class="relative h-52 bg-gradient-to-br ${product.gradient} p-5 flex flex-col justify-between overflow-hidden">
+                            <div class="flex items-center justify-between z-10">
+                                <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-obsidian shadow-sm">
+                                    ${escapeHTML(product.badge)}
+                                </span>
+                                <button
+                                    data-quickview="${product.id}"
+                                    class="w-8 h-8 rounded-full bg-white/90 hover:bg-obsidian hover:text-white text-stone-700 flex items-center justify-center shadow-sm transition-colors"
+                                    title="Quick View"
+                                    aria-label="Quick view ${escapeHTML(product.title)}"
+                                >
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Center Artistic Icon Showcase -->
+                            <div class="my-auto mx-auto w-20 h-20 rounded-2xl bg-white/75 backdrop-blur-md shadow-sm border border-white flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                <i data-lucide="${product.icon}" class="w-10 h-10 ${product.iconColor}"></i>
+                            </div>
+
+                            <div class="flex items-center justify-between text-[11px] font-medium text-stone-600 z-10">
+                                <span>${escapeHTML(product.portionLabel)}</span>
+                                <span class="flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded-full text-obsidian font-semibold">
+                                    <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
+                                    ${product.rating}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="p-4 sm:p-5">
+                            <h3 class="font-serif text-lg font-bold text-obsidian leading-snug line-clamp-1 group-hover:text-brand-700 transition-colors cursor-pointer" data-quickview="${product.id}">
+                                ${escapeHTML(product.title)}
+                            </h3>
+                            <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                ${escapeHTML(product.description)}
+                            </p>
+                            <div class="mt-3 flex flex-wrap gap-1.5">
+                                ${product.specs.slice(0, 3).map(s => `<span class="text-[10px] px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 font-medium">${escapeHTML(s)}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price & Add to Cart Footer -->
+                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between gap-2 border-t border-stone-100">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Price</span>
+                            <span class="text-base sm:text-lg font-bold text-obsidian" data-price-pkr="${product.pricePKR}">${formatPrice(product.pricePKR)}</span>
+                        </div>
+                        <button
+                            data-add="${product.id}"
+                            class="px-4 py-2.5 rounded-xl bg-obsidian hover:bg-brand-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm active:scale-95"
+                        >
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            <span>Add to Bag</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderStorefront() {
+            let totalVisibleProducts = 0;
+
+            PORTIONS.forEach(portion => {
+                const sectionEl = document.getElementById(`section-${portion}`);
+                const gridEl = document.getElementById(`grid-${portion}`);
+                const countEl = document.getElementById(`count-${portion}`);
+
+                // Hide portions not matching the active tab
+                if (state.activeFilter !== 'all' && state.activeFilter !== portion) {
+                    sectionEl.classList.add('hidden');
+                    return;
+                }
+
+                let items = PRODUCTS.filter(p => p.portion === portion);
+
+                // Search
+                const q = state.searchQuery.trim().toLowerCase();
+                if (q !== '') {
+                    items = items.filter(p =>
+                        p.title.toLowerCase().includes(q) ||
+                        p.description.toLowerCase().includes(q) ||
+                        p.portionLabel.toLowerCase().includes(q) ||
+                        p.badge.toLowerCase().includes(q)
+                    );
+                }
+
+                // Sort
+                if (state.sortBy === 'price-asc') items.sort((a, b) => a.pricePKR - b.pricePKR);
+                else if (state.sortBy === 'price-desc') items.sort((a, b) => b.pricePKR - a.pricePKR);
+                else if (state.sortBy === 'rating') items.sort((a, b) => b.rating - a.rating);
+
+                if (items.length === 0) {
+                    sectionEl.classList.add('hidden');
+                    return;
+                }
+
+                sectionEl.classList.remove('hidden');
+                totalVisibleProducts += items.length;
+                countEl.textContent = `${items.length} ${items.length === 1 ? 'Item' : 'Items'}`;
+                gridEl.innerHTML = items.map(productCardHTML).join('');
+            });
+
+            // Empty state toggle
+            document.getElementById('empty-search-state')
+                .classList.toggle('hidden', totalVisibleProducts !== 0);
+
+            // Update promo threshold currency
+            document.getElementById('promo-threshold').textContent = formatPrice(10000);
+
+            updateFilterTabStyles();
+            refreshIcons();
+        }
+
+        // ==========================================
+        // 6. QUICK VIEW MODAL
+        // ==========================================
+        function openQuickView(productId) {
+            const product = getProduct(productId);
+            if (!product) return;
+
+            selectedQuickViewSpec = product.specs[0];
+            document.getElementById('qv-content').innerHTML = `
+                <div class="bg-gradient-to-br ${product.gradient} p-8 flex flex-col items-center justify-center min-h-[260px] relative">
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-obsidian shadow-sm">
+                        ${escapeHTML(product.portionLabel)} • ${escapeHTML(product.badge)}
+                    </span>
+                    <div class="w-28 h-28 rounded-3xl bg-white/85 backdrop-blur-md shadow-md border border-white flex items-center justify-center">
+                        <i data-lucide="${product.icon}" class="w-14 h-14 ${product.iconColor}"></i>
+                    </div>
+                    <div class="mt-4 flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full text-xs font-semibold text-obsidian">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                        <span>${product.rating} (${product.reviews} verified reviews)</span>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-obsidian leading-tight">${escapeHTML(product.title)}</h3>
+                        <p class="text-xl font-bold text-brand-700 mt-2" id="qv-price" data-price-pkr="${product.pricePKR}">${formatPrice(product.pricePKR)}</p>
+                        <p class="text-sm text-stone-600 mt-3 leading-relaxed">${escapeHTML(product.description)}</p>
+
+                        <!-- Spec / Size Selector -->
+                        <div class="mt-5">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">${escapeHTML(product.specLabel)}</label>
+                            <div class="flex flex-wrap gap-2" id="qv-spec-options">
+                                ${product.specs.map((spec, idx) => `
+                                    <button
+                                        type="button"
+                                        data-spec="${escapeHTML(spec)}"
+                                        class="qv-spec-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${idx === 0 ? 'bg-obsidian text-white border-obsidian' : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-obsidian'}"
+                                    >
+                                        ${escapeHTML(spec)}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <button
+                        data-qv-add="${product.id}"
+                        class="w-full py-3.5 px-6 rounded-xl bg-obsidian hover:bg-brand-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-md"
+                    >
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Add to Shopping Bag</span>
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function selectQVSpec(btn, spec) {
+            selectedQuickViewSpec = spec;
+            document.querySelectorAll('.qv-spec-btn').forEach(b => {
+                b.classList.remove('bg-obsidian', 'text-white', 'border-obsidian');
+                b.classList.add('bg-stone-50', 'text-stone-700', 'border-stone-200');
+            });
+            btn.classList.remove('bg-stone-50', 'text-stone-700', 'border-stone-200');
+            btn.classList.add('bg-obsidian', 'text-white', 'border-obsidian');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 7. SHOPPING CART
+        // ==========================================
+        function addToCart(productId, spec = null) {
+            const product = getProduct(productId);
+            if (!product) return;
+
+            const chosenSpec = spec || product.specs[0];
+            const existing = state.cart.find(item => item.productId === productId && item.selectedSpec === chosenSpec);
+
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ productId: product.id, qty: 1, selectedSpec: chosenSpec });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`Added "${product.title}" to bag`);
+        }
+
+        function updateCartQty(index, delta) {
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeCartItem(index) {
+            state.cart.splice(index, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('drawer-count').textContent = totalQty;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-stone-100 text-stone-400 flex items-center justify-center mb-3">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-obsidian">Your bag is empty</h4>
+                        <p class="text-xs text-stone-500 mt-1 max-w-xs">Explore our Shoes, Clothes, Light Jewellery, and Heavy Bridal collections to add items.</p>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').textContent = formatPrice(0);
+                document.getElementById('cart-shipping').textContent = 'Free';
+                document.getElementById('cart-total').textContent = formatPrice(0);
+                document.getElementById('confirm-order-total').textContent = formatPrice(0);
+                checkoutBtn.disabled = true;
+                refreshIcons();
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            let subtotalPKR = 0;
+
+            container.innerHTML = state.cart.map((item, idx) => {
+                const product = getProduct(item.productId);
+                const itemTotalPKR = product.pricePKR * item.qty;
+                subtotalPKR += itemTotalPKR;
+
+                return `
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 items-center">
+                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${product.gradient} flex items-center justify-center shrink-0 border border-white shadow-sm">
+                            <i data-lucide="${product.icon}" class="w-7 h-7 ${product.iconColor}"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">${escapeHTML(product.portionLabel)}</span>
+                            <h4 class="text-sm font-bold text-obsidian truncate">${escapeHTML(product.title)}</h4>
+                            <p class="text-[11px] text-stone-500 mt-0.5">${escapeHTML(item.selectedSpec)}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="text-xs font-bold text-obsidian">${formatPrice(itemTotalPKR)}</span>
+                                <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-lg px-1.5 py-0.5">
+                                    <button data-cart-dec="${idx}" class="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-obsidian font-bold" aria-label="Decrease quantity">-</button>
+                                    <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                                    <button data-cart-inc="${idx}" class="w-5 h-5 flex items-center justify-center text-stone-600 hover:text-obsidian font-bold" aria-label="Increase quantity">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button data-cart-remove="${idx}" class="p-1.5 text-stone-400 hover:text-rose-600 transition-colors self-start" title="Remove" aria-label="Remove item">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            const shippingPKR = subtotalPKR >= 10000 ? 0 : 350;
+            const totalPKR = subtotalPKR + shippingPKR;
+
+            document.getElementById('cart-subtotal').textContent = formatPrice(subtotalPKR);
+            document.getElementById('cart-shipping').textContent = shippingPKR === 0 ? 'Free' : formatPrice(shippingPKR);
+            document.getElementById('cart-total').textContent = formatPrice(totalPKR);
+            document.getElementById('confirm-order-total').textContent = formatPrice(totalPKR);
+
+            refreshIcons();
+        }
+
+        function openCartDrawer() {
+            const overlay = document.getElementById('cart-drawer-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+        }
+
+        function closeCartDrawer() {
+            const overlay = document.getElementById('cart-drawer-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        // ==========================================
+        // 8. CHECKOUT
+        // ==========================================
+        function openCheckout() {
+            const checkoutModal = document.getElementById('checkout-modal');
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('order-success-view').classList.add('hidden');
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            const checkoutModal = document.getElementById('checkout-modal');
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 9. EVENT LISTENERS & INITIALIZATION
+        // ==========================================
+        function resetAllFilters() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = '';
+            state.searchQuery = '';
+            state.activeFilter = 'all';
+            document.getElementById('clear-search').classList.add('hidden');
+            renderStorefront();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderStorefront();
+            updateCartUI();
+
+            // Delegated clicks for product cards, quick view, and cart controls
+            document.getElementById('storefront-main').addEventListener('click', (e) => {
+                const addBtn = e.target.closest('[data-add]');
+                if (addBtn) return addToCart(addBtn.dataset.add);
+
+                const qvTrigger = e.target.closest('[data-quickview]');
+                if (qvTrigger) return openQuickView(qvTrigger.dataset.quickview);
+            });
+
+            document.getElementById('cart-items-container').addEventListener('click', (e) => {
+                const dec = e.target.closest('[data-cart-dec]');
+                if (dec) return updateCartQty(Number(dec.dataset.cartDec), -1);
+
+                const inc = e.target.closest('[data-cart-inc]');
+                if (inc) return updateCartQty(Number(inc.dataset.cartInc), 1);
+
+                const rem = e.target.closest('[data-cart-remove]');
+                if (rem) return removeCartItem(Number(rem.dataset.cartRemove));
+            });
+
+            // Quick view modal interactions (spec selection + add to bag)
+            document.getElementById('qv-content').addEventListener('click', (e) => {
+                const specBtn = e.target.closest('.qv-spec-btn');
+                if (specBtn) return selectQVSpec(specBtn, specBtn.dataset.spec);
+
+                const addBtn = e.target.closest('[data-qv-add]');
+                if (addBtn) {
+                    addToCart(addBtn.dataset.qvAdd, selectedQuickViewSpec);
+                    closeQuickView();
+                }
+            });
+
+            // Category Filter Tabs
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    state.activeFilter = tab.dataset.filter;
+                    renderStorefront();
+                });
+            });
+
+            // Search
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', state.searchQuery === '');
+                renderStorefront();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                state.searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderStorefront();
+            });
+
+            document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+
+            // Sort
+            document.getElementById('sort-select').addEventListener('change', (e) => {
+                state.sortBy = e.target.value;
+                renderStorefront();
+            });
+
+            // Currency toggle (also refreshes cart and open quick view price)
+            const currencyBtn = document.getElementById('currency-toggle');
+            currencyBtn.addEventListener('click', () => {
+                state.currency = state.currency === 'PKR' ? 'USD' : 'PKR';
+                currencyBtn.textContent = state.currency === 'PKR' ? 'PKR (Rs.)' : 'USD ($)';
+                renderStorefront();
+                updateCartUI();
+                const qvPrice = document.getElementById('qv-price');
+                if (qvPrice) qvPrice.textContent = formatPrice(Number(qvPrice.dataset.pricePkr));
+                showToast(`Switched currency to ${state.currency}`);
+            });
+
+            // Quick view modal controls
+            document.getElementById('close-qv-btn').addEventListener('click', closeQuickView);
+            document.getElementById('quick-view-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'quick-view-modal') closeQuickView();
+            });
+
+            // Cart drawer controls
+            document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+            document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+            document.getElementById('cart-drawer-overlay').addEventListener('click', (e) => {
+                if (e.target.id === 'cart-drawer-overlay') closeCartDrawer();
+            });
+
+            // Checkout controls
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                closeCartDrawer();
+                openCheckout();
+            });
+            document.getElementById('close-checkout-btn').addEventListener('click', closeCheckout);
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const orderNum = '#AUR-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('order-id-display').textContent = orderNum;
+                document.getElementById('checkout-form').classList.add('hidden');
+                document.getElementById('order-success-view').classList.remove('hidden');
+                state.cart = [];
+                saveCart();
+                updateCartUI();
+            });
+
+            document.getElementById('continue-shopping-btn').addEventListener('click', () => {
+                closeCheckout();
+                document.getElementById('checkout-form').reset();
+            });
+
+            // Close modals with Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeQuickView();
+                    closeCheckout();
+                    closeCartDrawer();
+                }
+            });
+
+            refreshIcons();
+        });
+    </script>
+</body>
+</html>
