@@ -52,6 +52,12 @@
         }
         .product-card:hover { transform: translateY(-4px); }
 
+        /* Product photo: zooms slightly on card hover */
+        .product-photo {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .product-card:hover .product-photo { transform: scale(1.06); }
+
         /* Hide scrollbar on horizontal category tabs */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -503,6 +509,8 @@
         // ==========================================
         // 1. PRODUCT CATALOG DATA (4 DEDICATED PORTIONS)
         // ==========================================
+        // Each product has a dummy photo (Unsplash, free to use).
+        // If a photo fails to load, the gradient + icon fallback is shown instead.
         const PRODUCTS = [
             // --- PORTION 1: SHOES ---
             {
@@ -510,6 +518,7 @@
                 title: 'Verona Suede Penny Loafers', pricePKR: 8500, rating: 4.8, reviews: 42,
                 badge: 'Bestseller', gradient: 'from-amber-100 via-orange-50 to-stone-200',
                 icon: 'footprints', iconColor: 'text-amber-800',
+                image: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Available Sizes (EU)', specs: ['39', '40', '41', '42', '43'],
                 description: 'Hand-stitched Italian suede loafers featuring memory-foam insoles and flexible rubber outsoles for effortless all-day sophistication.'
             },
@@ -518,6 +527,7 @@
                 title: 'Aurelia Crystal Block Heels', pricePKR: 11200, rating: 4.9, reviews: 67,
                 badge: 'Evening Edit', gradient: 'from-rose-100 via-amber-50 to-stone-100',
                 icon: 'sparkles', iconColor: 'text-rose-700',
+                image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Available Sizes (EU)', specs: ['36', '37', '38', '39', '40'],
                 description: 'Champagne-gold metallic heels adorned with delicate crystal straps and a stable 2.5-inch architectural block heel.'
             },
@@ -526,6 +536,7 @@
                 title: 'CloudStride Minimalist Sneakers', pricePKR: 7400, rating: 4.7, reviews: 89,
                 badge: 'Everyday', gradient: 'from-slate-200 via-zinc-100 to-stone-200',
                 icon: 'footprints', iconColor: 'text-slate-700',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Available Sizes (EU)', specs: ['38', '39', '40', '41', '42', '44'],
                 description: 'Ultra-lightweight full-grain vegan leather sneakers engineered with breathable knit lining and cushioned arch support.'
             },
@@ -534,6 +545,7 @@
                 title: 'Zari Embroidered Velvet Khussa', pricePKR: 5800, rating: 4.9, reviews: 114,
                 badge: 'Festive Craft', gradient: 'from-emerald-100 via-teal-50 to-amber-100',
                 icon: 'crown', iconColor: 'text-emerald-800',
+                image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Available Sizes (EU)', specs: ['36', '37', '38', '39', '40', '41'],
                 description: 'Traditional artisan-crafted emerald velvet khussa embellished with antique gold dabka and resham threadwork.'
             },
@@ -544,6 +556,7 @@
                 title: 'Ivory Silk Embroidered 3-Piece Suit', pricePKR: 16500, rating: 4.9, reviews: 53,
                 badge: 'Festive Pret', gradient: 'from-amber-50 via-stone-100 to-orange-100',
                 icon: 'shirt', iconColor: 'text-brand-700',
+                image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Select Size', specs: ['XS', 'S', 'M', 'L', 'XL'],
                 description: 'Pure raw-silk tunic featuring intricate tonal thread embroidery, paired with tailored straight trousers and an organza scalloped dupatta.'
             },
@@ -552,6 +565,7 @@
                 title: 'Tailored Charcoal Linen Blazer', pricePKR: 12800, rating: 4.7, reviews: 31,
                 badge: 'Smart Formal', gradient: 'from-slate-200 via-stone-200 to-zinc-300',
                 icon: 'shirt', iconColor: 'text-slate-800',
+                image: 'https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Select Size', specs: ['S', 'M', 'L', 'XL'],
                 description: 'Structured single-breasted blazer woven from breathable European linen-cotton blend with horn buttons and satin lining.'
             },
@@ -560,6 +574,7 @@
                 title: 'Botanical Block-Print Lawn Co-ord', pricePKR: 6900, rating: 4.8, reviews: 95,
                 badge: 'Summer Casual', gradient: 'from-emerald-100 via-lime-50 to-stone-100',
                 icon: 'flower-2', iconColor: 'text-emerald-700',
+                image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Select Size', specs: ['XS', 'S', 'M', 'L'],
                 description: 'Relaxed-fit two-piece printed cotton-lawn ensemble designed for effortless daytime comfort and crisp elegance.'
             },
@@ -568,6 +583,7 @@
                 title: 'Crimson Velvet Evening Shawl & Kurta', pricePKR: 21500, rating: 5.0, reviews: 28,
                 badge: 'Luxury Couture', gradient: 'from-rose-200 via-red-100 to-amber-100',
                 icon: 'sparkles', iconColor: 'text-rose-800',
+                image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Select Size', specs: ['S', 'M', 'L'],
                 description: 'Plush micro-velvet ensemble accented with heritage tila borders on the neckline and cuffs, complete with a matching shawl.'
             },
@@ -578,6 +594,7 @@
                 title: 'Dainty 18K Gold Solitaire Pendant Chain', pricePKR: 4200, rating: 4.9, reviews: 128,
                 badge: 'Everyday Minimal', gradient: 'from-sky-100 via-blue-50 to-amber-50',
                 icon: 'gem', iconColor: 'text-sky-700',
+                image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Weight & Finish', specs: ['3.2g • 18K Gold Vermeil', 'Water-Resistant'],
                 description: 'Featherlight 16-inch cable chain suspending a bezel-set cubic zirconia solitaire. Hypoallergenic and tarnish-resistant for daily wear.'
             },
@@ -586,6 +603,7 @@
                 title: 'Freshwater Pearl Drop Huggie Hoops', pricePKR: 3600, rating: 4.8, reviews: 84,
                 badge: 'Office Chic', gradient: 'from-indigo-50 via-sky-50 to-stone-100',
                 icon: 'circle-dot', iconColor: 'text-indigo-700',
+                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Weight & Finish', specs: ['4.1g Pair • Sterling Base', 'Detachable Pearls'],
                 description: 'Delicate click-top gold huggies paired with luminous natural baroque pearls that can be worn two ways.'
             },
@@ -594,6 +612,7 @@
                 title: 'Celestial Starburst Stackable Ring Trio', pricePKR: 3900, rating: 4.7, reviews: 61,
                 badge: 'Set of 3', gradient: 'from-amber-100 via-yellow-50 to-sky-50',
                 icon: 'sparkles', iconColor: 'text-amber-600',
+                image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Ring Size', specs: ['US 6', 'US 7', 'US 8'],
                 description: 'Three ultra-slim 1.5mm bands studded with micro-pavé crystals designed to be worn solo or stacked together.'
             },
@@ -602,6 +621,7 @@
                 title: 'Sleek Clover Tennis Link Bracelet', pricePKR: 4800, rating: 4.9, reviews: 73,
                 badge: 'Gift Favorite', gradient: 'from-teal-50 via-sky-100 to-stone-100',
                 icon: 'gem', iconColor: 'text-teal-700',
+                image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Weight & Length', specs: ['5.0g • Adjustable 6.5"-7.5"'],
                 description: 'Minimalist mother-of-pearl clover motifs linked along a fine gold-plated chain with an adjustable slider clasp.'
             },
@@ -612,6 +632,7 @@
                 title: 'Maharani Jadau Kundan Bridal Choker Set', pricePKR: 48500, rating: 5.0, reviews: 39,
                 badge: 'Bridal Heirloom', gradient: 'from-rose-200 via-amber-100 to-orange-100',
                 icon: 'crown', iconColor: 'text-rose-800',
+                image: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Set Includes & Weight', specs: ['Choker + Jhumkas + Tikka', '145g Heritage Brass-Gold'],
                 description: 'Regal handcrafted Kundan choker featuring uncut glass polki stones, emerald beads, and matching chandbali jhumkas with maang tikka.'
             },
@@ -620,6 +641,7 @@
                 title: 'Nizam Hyderabadi Satlada Pearl Haar', pricePKR: 39000, rating: 4.9, reviews: 24,
                 badge: 'Royal Heritage', gradient: 'from-amber-200 via-rose-100 to-stone-200',
                 icon: 'crown', iconColor: 'text-amber-900',
+                image: 'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Set Includes & Weight', specs: ['7-Layer Necklace + Earrings', '128g Hand-Strung'],
                 description: 'Opulent seven-tiered Basra-finish pearl haar accented with ruby-emerald navratan side plaques for grand wedding festivities.'
             },
@@ -628,6 +650,7 @@
                 title: 'Antique Gold Polki Peacock Kadas (Pair)', pricePKR: 26500, rating: 4.8, reviews: 47,
                 badge: 'Statement Bangles', gradient: 'from-orange-200 via-amber-100 to-rose-100',
                 icon: 'circle-dot', iconColor: 'text-orange-800',
+                image: 'https://images.unsplash.com/photo-1601121141461-9d6647bef0a8?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Bangle Size', specs: ['2.4 (Small)', '2.6 (Medium)', '2.8 (Large)'],
                 description: 'Heavy screw-clasp bridal kadas sculpted with twin peacock motifs, meenakari enamel detailing, and antique matte gold polish.'
             },
@@ -636,6 +659,7 @@
                 title: 'Sheeshmahal Oversized Saharay Jhumkas', pricePKR: 18900, rating: 4.9, reviews: 58,
                 badge: 'Festive Statement', gradient: 'from-pink-200 via-rose-100 to-amber-100',
                 icon: 'sparkles', iconColor: 'text-pink-800',
+                image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=80',
                 specLabel: 'Weight & Support', specs: ['62g Pair • Triple-Tier Pearl Saharay'],
                 description: 'Dramatic dome jhumkas cascading with multi-strand pearl ear-chains (saharay) that distribute weight comfortably across the hair.'
             }
@@ -686,11 +710,30 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        /**
+         * Returns markup for a product photo. The photo covers the whole area
+         * and, if it fails to load, the gradient + icon fallback is revealed.
+         * The fallback is hidden behind the image so no empty box is shown.
+         */
+        function productMediaHTML(product, sizeClasses = '') {
+            return `
+                <div class="absolute inset-0 bg-gradient-to-br ${product.gradient} flex items-center justify-center">
+                    <i data-lucide="${product.icon}" class="w-12 h-12 ${product.iconColor} opacity-60"></i>
+                </div>
+                <img
+                    src="${product.image}"
+                    alt="${escapeHTML(product.title)}"
+                    loading="lazy"
+                    class="product-photo absolute inset-0 w-full h-full object-cover ${sizeClasses}"
+                    onerror="this.remove()"
+                >
+            `;
+        }
+
         function loadCart() {
             try {
                 const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY));
                 if (!Array.isArray(saved)) return [];
-                // Keep only items whose product still exists
                 return saved.filter(item => getProduct(item.productId));
             } catch (e) {
                 return [];
@@ -748,9 +791,14 @@
             return `
                 <article class="product-card bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-sm hover:shadow-xl flex flex-col justify-between group">
                     <div>
-                        <!-- Visual Card Header -->
-                        <div class="relative h-52 bg-gradient-to-br ${product.gradient} p-5 flex flex-col justify-between overflow-hidden">
-                            <div class="flex items-center justify-between z-10">
+                        <!-- Product Photo Header -->
+                        <div class="relative h-52 overflow-hidden bg-stone-100">
+                            ${productMediaHTML(product)}
+
+                            <!-- Readability overlay for badges and text -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 pointer-events-none"></div>
+
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
                                 <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-obsidian shadow-sm">
                                     ${escapeHTML(product.badge)}
                                 </span>
@@ -764,14 +812,9 @@
                                 </button>
                             </div>
 
-                            <!-- Center Artistic Icon Showcase -->
-                            <div class="my-auto mx-auto w-20 h-20 rounded-2xl bg-white/75 backdrop-blur-md shadow-sm border border-white flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                                <i data-lucide="${product.icon}" class="w-10 h-10 ${product.iconColor}"></i>
-                            </div>
-
-                            <div class="flex items-center justify-between text-[11px] font-medium text-stone-600 z-10">
-                                <span>${escapeHTML(product.portionLabel)}</span>
-                                <span class="flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded-full text-obsidian font-semibold">
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-medium z-10">
+                                <span class="text-white drop-shadow">${escapeHTML(product.portionLabel)}</span>
+                                <span class="flex items-center gap-1 bg-white/90 px-2 py-0.5 rounded-full text-obsidian font-semibold">
                                     <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i>
                                     ${product.rating}
                                 </span>
@@ -873,14 +916,13 @@
 
             selectedQuickViewSpec = product.specs[0];
             document.getElementById('qv-content').innerHTML = `
-                <div class="bg-gradient-to-br ${product.gradient} p-8 flex flex-col items-center justify-center min-h-[260px] relative">
-                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-obsidian shadow-sm">
+                <div class="relative min-h-[260px] overflow-hidden bg-stone-100">
+                    ${productMediaHTML(product)}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/10 pointer-events-none"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-xs font-semibold text-obsidian shadow-sm z-10">
                         ${escapeHTML(product.portionLabel)} • ${escapeHTML(product.badge)}
                     </span>
-                    <div class="w-28 h-28 rounded-3xl bg-white/85 backdrop-blur-md shadow-md border border-white flex items-center justify-center">
-                        <i data-lucide="${product.icon}" class="w-14 h-14 ${product.iconColor}"></i>
-                    </div>
-                    <div class="mt-4 flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full text-xs font-semibold text-obsidian">
+                    <div class="absolute bottom-4 left-4 flex items-center gap-1.5 bg-white/90 px-3 py-1 rounded-full text-xs font-semibold text-obsidian z-10">
                         <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
                         <span>${product.rating} (${product.reviews} verified reviews)</span>
                     </div>
@@ -1012,8 +1054,8 @@
 
                 return `
                     <div class="flex gap-3.5 p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 items-center">
-                        <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${product.gradient} flex items-center justify-center shrink-0 border border-white shadow-sm">
-                            <i data-lucide="${product.icon}" class="w-7 h-7 ${product.iconColor}"></i>
+                        <div class="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-white shadow-sm bg-stone-100">
+                            ${productMediaHTML(product)}
                         </div>
                         <div class="flex-1 min-w-0">
                             <span class="text-[10px] font-bold uppercase tracking-wider text-brand-700">${escapeHTML(product.portionLabel)}</span>
@@ -1093,7 +1135,7 @@
             renderStorefront();
             updateCartUI();
 
-            // Delegated clicks for product cards, quick view, and cart controls
+            // Delegated clicks for product cards
             document.getElementById('storefront-main').addEventListener('click', (e) => {
                 const addBtn = e.target.closest('[data-add]');
                 if (addBtn) return addToCart(addBtn.dataset.add);
@@ -1102,6 +1144,7 @@
                 if (qvTrigger) return openQuickView(qvTrigger.dataset.quickview);
             });
 
+            // Delegated clicks for cart controls
             document.getElementById('cart-items-container').addEventListener('click', (e) => {
                 const dec = e.target.closest('[data-cart-dec]');
                 if (dec) return updateCartQty(Number(dec.dataset.cartDec), -1);
