@@ -248,7 +248,7 @@
             <!-- Filter Pills -->
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" id="category-tabs">
                 <button data-filter="all" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
-                    All Portions (24)
+                    All Portions (<span id="count-all">0</span>)
                 </button>
                 <button data-filter="shoes" class="filter-tab px-4 py-2 rounded-full text-xs sm:text-sm transition-all shrink-0">
                     Shoes Portion
@@ -300,7 +300,7 @@
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Shoes Collection</h2>
                     <p class="text-stone-500 text-sm mt-1">Handcrafted leather loafers, stilettos, and breathable everyday sneakers.</p>
                 </div>
-                <span class="text-xs font-medium text-stone-400" id="count-shoes">4 Items</span>
+                <span class="text-xs font-medium text-stone-400" id="count-shoes">0 Items</span>
             </div>
             <div id="grid-shoes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </section>
@@ -313,7 +313,7 @@
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Pakistani Dresses & Couture</h2>
                     <p class="text-stone-500 text-sm mt-1">Lawn kameez sets, chikankari kurtas, girls' embroidered dresses, and formal sherwani-style dresses.</p>
                 </div>
-                <span class="text-xs font-medium text-stone-400" id="count-clothes">8 Items</span>
+                <span class="text-xs font-medium text-stone-400" id="count-clothes">0 Items</span>
             </div>
             <div id="grid-clothes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </section>
@@ -326,7 +326,7 @@
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Light Jewellery</h2>
                     <p class="text-stone-500 text-sm mt-1">Featherlight 18k gold-plated chains, solitaire studs, and stackable everyday rings.</p>
                 </div>
-                <span class="text-xs font-medium text-stone-400" id="count-light-jewellery">4 Items</span>
+                <span class="text-xs font-medium text-stone-400" id="count-light-jewellery">0 Items</span>
             </div>
             <div id="grid-light-jewellery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </section>
@@ -339,7 +339,7 @@
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-obsidian mt-2">Heavy Jewellery</h2>
                     <p class="text-stone-500 text-sm mt-1">Grand Kundan chokers, polki bridal sets, statement jhumkas, and heirloom kadas.</p>
                 </div>
-                <span class="text-xs font-medium text-stone-400" id="count-heavy-jewellery">8 Items</span>
+                <span class="text-xs font-medium text-stone-400" id="count-heavy-jewellery">0 Items</span>
             </div>
             <div id="grid-heavy-jewellery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
         </section>
@@ -403,6 +403,7 @@
                 <a href="#section-clothes" class="hover:text-white transition-colors">Clothes</a>
                 <a href="#section-light-jewellery" class="hover:text-white transition-colors">Light Jewellery</a>
                 <a href="#section-heavy-jewellery" class="hover:text-white transition-colors">Heavy Jewellery</a>
+                <a href="admin/login.html" class="hover:text-white transition-colors">Admin</a>
             </div>
             <p class="text-xs text-stone-500">© 2026 AURA Luxe Boutique. All rights reserved.</p>
         </div>
@@ -477,15 +478,15 @@
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-stone-700 mb-1">Full Name</label>
-                    <input type="text" required placeholder="e.g., Ayesha Khan" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none">
+                    <input id="co-name" type="text" required placeholder="e.g., Ayesha Khan" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-stone-700 mb-1">Phone Number</label>
-                    <input type="tel" required placeholder="e.g., +92 300 1234567" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none">
+                    <input id="co-phone" type="tel" required placeholder="e.g., +92 300 1234567" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-stone-700 mb-1">Shipping Address</label>
-                    <textarea required rows="2" placeholder="House/Street, Sector/Block, City" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none"></textarea>
+                    <textarea id="co-address" required rows="2" placeholder="House/Street, Sector/Block, City" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:border-brand-500 outline-none"></textarea>
                 </div>
                 <div class="p-3 rounded-xl bg-stone-100 flex items-center justify-between text-sm">
                     <span class="text-stone-600 font-medium">Payment Method:</span>
@@ -515,238 +516,37 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
+    <!-- Shared data layer (catalog + orders, also used by admin) -->
+    <script src="js/store-data.js"></script>
+
     <!-- Application Logic -->
     <script>
         // ==========================================
-        // 1. PRODUCT CATALOG DATA (4 DEDICATED PORTIONS)
+        // 1. PRODUCT CATALOG (loaded from shared store)
         // ==========================================
-        // Each product has a dummy photo (Unsplash, free to use).
-        // If a photo fails to load, the gradient + icon fallback is shown instead.
-        const PRODUCTS = [
-            // --- PORTION 1: SHOES ---
-            {
-                id: 'sh-1', portion: 'shoes', portionLabel: 'Shoes',
-                title: 'Verona Suede Penny Loafers', pricePKR: 8500, rating: 4.8, reviews: 42,
-                badge: 'Bestseller', gradient: 'from-amber-100 via-orange-50 to-stone-200',
-                icon: 'footprints', iconColor: 'text-amber-800',
-                image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Available Sizes (EU)', specs: ['39', '40', '41', '42', '43'],
-                description: 'Hand-stitched Italian suede loafers featuring memory-foam insoles and flexible rubber outsoles for effortless all-day sophistication.'
-            },
-            {
-                id: 'sh-2', portion: 'shoes', portionLabel: 'Shoes',
-                title: 'Aurelia Crystal Block Heels', pricePKR: 11200, rating: 4.9, reviews: 67,
-                badge: 'Evening Edit', gradient: 'from-rose-100 via-amber-50 to-stone-100',
-                icon: 'sparkles', iconColor: 'text-rose-700',
-                image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Available Sizes (EU)', specs: ['36', '37', '38', '39', '40'],
-                description: 'Champagne-gold metallic heels adorned with delicate crystal straps and a stable 2.5-inch architectural block heel.'
-            },
-            {
-                id: 'sh-3', portion: 'shoes', portionLabel: 'Shoes',
-                title: 'CloudStride Minimalist Sneakers', pricePKR: 7400, rating: 4.7, reviews: 89,
-                badge: 'Everyday', gradient: 'from-slate-200 via-zinc-100 to-stone-200',
-                icon: 'footprints', iconColor: 'text-slate-700',
-                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Available Sizes (EU)', specs: ['38', '39', '40', '41', '42', '44'],
-                description: 'Ultra-lightweight full-grain vegan leather sneakers engineered with breathable knit lining and cushioned arch support.'
-            },
-            {
-                id: 'sh-4', portion: 'shoes', portionLabel: 'Shoes',
-                title: 'Zari Embroidered Velvet Khussa', pricePKR: 5800, rating: 4.9, reviews: 114,
-                badge: 'Festive Craft', gradient: 'from-emerald-100 via-teal-50 to-amber-100',
-                icon: 'crown', iconColor: 'text-emerald-800',
-                image: 'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Available Sizes (EU)', specs: ['36', '37', '38', '39', '40', '41'],
-                description: 'Traditional artisan-crafted emerald velvet khussa embellished with antique gold dabka and resham threadwork.'
-            },
-
-            // --- PORTION 2: CLOTHES (PAKISTANI DRESSES) ---
-            {
-                id: 'cl-1', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Ivory Silk Embroidered 3-Piece Suit', pricePKR: 16500, rating: 4.9, reviews: 53,
-                badge: 'Festive Pret', gradient: 'from-amber-50 via-stone-100 to-orange-100',
-                icon: 'shirt', iconColor: 'text-brand-700',
-                image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Size', specs: ['XS', 'S', 'M', 'L', 'XL'],
-                description: 'Pure raw-silk kameez featuring intricate tonal thread embroidery, paired with tailored straight trousers and an organza scalloped dupatta.'
-            },
-            {
-                id: 'cl-2', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Tailored Charcoal Linen Blazer', pricePKR: 12800, rating: 4.7, reviews: 31,
-                badge: 'Smart Formal', gradient: 'from-slate-200 via-stone-200 to-zinc-300',
-                icon: 'shirt', iconColor: 'text-slate-800',
-                image: 'https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Size', specs: ['S', 'M', 'L', 'XL'],
-                description: 'Structured single-breasted blazer woven from breathable European linen-cotton blend with horn buttons and satin lining.'
-            },
-            {
-                id: 'cl-3', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Botanical Block-Print Lawn Co-ord', pricePKR: 6900, rating: 4.8, reviews: 95,
-                badge: 'Summer Casual', gradient: 'from-emerald-100 via-lime-50 to-stone-100',
-                icon: 'flower-2', iconColor: 'text-emerald-700',
-                image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Size', specs: ['XS', 'S', 'M', 'L'],
-                description: 'Relaxed-fit two-piece printed cotton-lawn ensemble designed for effortless daytime comfort and crisp elegance.'
-            },
-            {
-                id: 'cl-4', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Crimson Velvet Evening Shawl & Kurta', pricePKR: 21500, rating: 5.0, reviews: 28,
-                badge: 'Luxury Couture', gradient: 'from-rose-200 via-red-100 to-amber-100',
-                icon: 'sparkles', iconColor: 'text-rose-800',
-                image: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Size', specs: ['S', 'M', 'L'],
-                description: 'Plush micro-velvet kurta accented with heritage tila borders on the neckline and cuffs, complete with a matching shawl.'
-            },
-            {
-                id: 'cl-5', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Pakistani Lawn Kameez & Cambric Shalwar', pricePKR: 5400, rating: 4.8, reviews: 142,
-                badge: 'Lawn Season', gradient: 'from-sky-100 via-indigo-50 to-rose-50',
-                icon: 'flower-2', iconColor: 'text-sky-700',
-                image: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Size', specs: ['S', 'M', 'L', 'XL'],
-                description: 'Breezy printed lawn kameez with a straight-cut silhouette, paired with a soft cambric shalwar and a chiffon dupatta with lace edging.'
-            },
-            {
-                id: 'cl-6', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Chikankari Hand-Embroidered Kurta', pricePKR: 9800, rating: 4.9, reviews: 76,
-                badge: 'Lucknowi Craft', gradient: 'from-stone-100 via-white to-amber-50',
-                icon: 'shirt', iconColor: 'text-stone-700',
-                image: 'https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Size', specs: ['S', 'M', 'L', 'XL'],
-                description: 'Fine cotton-voile kurta hand-worked in classic white chikankari threadwork with a flared hem and matching trousers.'
-            },
-            {
-                id: 'cl-7', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Girls\' Embroidered Pakistani Party Dress', pricePKR: 6800, rating: 4.9, reviews: 64,
-                badge: 'Kids Festive', gradient: 'from-pink-100 via-rose-50 to-amber-50',
-                icon: 'sparkles', iconColor: 'text-pink-700',
-                image: 'https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Age (Years)', specs: ['2Y', '4Y', '6Y', '8Y', '10Y', '12Y'],
-                description: 'Soft cotton-silk frock for girls with delicate zari and resham embroidery on the yoke, a flared hem, and a matching light dupatta for weddings and Eid.'
-            },
-            {
-                id: 'cl-8', portion: 'clothes', portionLabel: 'Clothes',
-                title: 'Men\'s Ivory Sherwani-Style Achkan', pricePKR: 34500, rating: 4.9, reviews: 36,
-                badge: 'Formal Wear', gradient: 'from-stone-200 via-amber-50 to-stone-300',
-                icon: 'shirt', iconColor: 'text-stone-800',
-                image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Select Size', specs: ['38', '40', '42', '44'],
-                description: 'Tailored ivory achkan with fine gold thread motifs, a structured fit, and a matching churidar for weddings and formal Nikah events.'
-            },
-
-            // --- PORTION 3: LIGHT JEWELLERY ---
-            {
-                id: 'lj-1', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
-                title: 'Dainty 18K Gold Solitaire Pendant Chain', pricePKR: 4200, rating: 4.9, reviews: 128,
-                badge: 'Everyday Minimal', gradient: 'from-sky-100 via-blue-50 to-amber-50',
-                icon: 'gem', iconColor: 'text-sky-700',
-                image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Weight & Finish', specs: ['3.2g • 18K Gold Vermeil', 'Water-Resistant'],
-                description: 'Featherlight 16-inch cable chain suspending a bezel-set cubic zirconia solitaire. Hypoallergenic and tarnish-resistant for daily wear.'
-            },
-            {
-                id: 'lj-2', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
-                title: 'Freshwater Pearl Drop Huggie Hoops', pricePKR: 3600, rating: 4.8, reviews: 84,
-                badge: 'Office Chic', gradient: 'from-indigo-50 via-sky-50 to-stone-100',
-                icon: 'circle-dot', iconColor: 'text-indigo-700',
-                image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Weight & Finish', specs: ['4.1g Pair • Sterling Base', 'Detachable Pearls'],
-                description: 'Delicate click-top gold huggies paired with luminous natural baroque pearls that can be worn two ways.'
-            },
-            {
-                id: 'lj-3', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
-                title: 'Celestial Starburst Stackable Ring Trio', pricePKR: 3900, rating: 4.7, reviews: 61,
-                badge: 'Set of 3', gradient: 'from-amber-100 via-yellow-50 to-sky-50',
-                icon: 'sparkles', iconColor: 'text-amber-600',
-                image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Ring Size', specs: ['US 6', 'US 7', 'US 8'],
-                description: 'Three ultra-slim 1.5mm bands studded with micro-pavé crystals designed to be worn solo or stacked together.'
-            },
-            {
-                id: 'lj-4', portion: 'light-jewellery', portionLabel: 'Light Jewellery',
-                title: 'Sleek Clover Tennis Link Bracelet', pricePKR: 4800, rating: 4.9, reviews: 73,
-                badge: 'Gift Favorite', gradient: 'from-teal-50 via-sky-100 to-stone-100',
-                icon: 'gem', iconColor: 'text-teal-700',
-                image: 'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Weight & Length', specs: ['5.0g • Adjustable 6.5"-7.5"'],
-                description: 'Minimalist mother-of-pearl clover motifs linked along a fine gold-plated chain with an adjustable slider clasp.'
-            },
-
-            // --- PORTION 4: HEAVY JEWELLERY ---
-            {
-                id: 'hj-1', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Maharani Jadau Kundan Bridal Choker Set', pricePKR: 48500, rating: 5.0, reviews: 39,
-                badge: 'Bridal Heirloom', gradient: 'from-rose-200 via-amber-100 to-orange-100',
-                icon: 'crown', iconColor: 'text-rose-800',
-                image: 'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Set Includes & Weight', specs: ['Choker + Jhumkas + Tikka', '145g Heritage Brass-Gold'],
-                description: 'Regal handcrafted Kundan choker featuring uncut glass polki stones, emerald beads, and matching chandbali jhumkas with maang tikka.'
-            },
-            {
-                id: 'hj-2', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Nizam Hyderabadi Satlada Pearl Haar', pricePKR: 39000, rating: 4.9, reviews: 24,
-                badge: 'Royal Heritage', gradient: 'from-amber-200 via-rose-100 to-stone-200',
-                icon: 'crown', iconColor: 'text-amber-900',
-                image: 'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Set Includes & Weight', specs: ['7-Layer Necklace + Earrings', '128g Hand-Strung'],
-                description: 'Opulent seven-tiered Basra-finish pearl haar accented with ruby-emerald navratan side plaques for grand wedding festivities.'
-            },
-            {
-                id: 'hj-3', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Antique Gold Polki Peacock Kadas (Pair)', pricePKR: 26500, rating: 4.8, reviews: 47,
-                badge: 'Statement Bangles', gradient: 'from-orange-200 via-amber-100 to-rose-100',
-                icon: 'circle-dot', iconColor: 'text-orange-800',
-                image: 'https://images.unsplash.com/photo-1600721391689-2564bb8055de?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Bangle Size', specs: ['2.4 (Small)', '2.6 (Medium)', '2.8 (Large)'],
-                description: 'Heavy screw-clasp bridal kadas sculpted with twin peacock motifs, meenakari enamel detailing, and antique matte gold polish.'
-            },
-            {
-                id: 'hj-4', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Sheeshmahal Oversized Saharay Jhumkas', pricePKR: 18900, rating: 4.9, reviews: 58,
-                badge: 'Festive Statement', gradient: 'from-pink-200 via-rose-100 to-amber-100',
-                icon: 'sparkles', iconColor: 'text-pink-800',
-                image: 'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Weight & Support', specs: ['62g Pair • Triple-Tier Pearl Saharay'],
-                description: 'Dramatic dome jhumkas cascading with multi-strand pearl ear-chains (saharay) that distribute weight comfortably across the hair.'
-            },
-            {
-                id: 'hj-5', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Pakistani Polki Bridal Jhumka Set', pricePKR: 32500, rating: 4.9, reviews: 46,
-                badge: 'Pakistani Bridal', gradient: 'from-amber-200 via-orange-100 to-rose-100',
-                icon: 'crown', iconColor: 'text-amber-800',
-                image: 'https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Set Includes & Weight', specs: ['Jhumka + Tikka + Passa', '96g Gold-Plated Brass'],
-                description: 'Traditional Pakistani bridal jhumka set with uncut polki stones, a matching maang tikka and a passa, crafted for mehndi and barat ceremonies.'
-            },
-            {
-                id: 'hj-6', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Meenakari Kundan Tikka & Nath Set', pricePKR: 14800, rating: 4.8, reviews: 52,
-                badge: 'Festive Heritage', gradient: 'from-rose-100 via-amber-50 to-emerald-50',
-                icon: 'sparkles', iconColor: 'text-rose-700',
-                image: 'https://images.unsplash.com/photo-1611085583191-a3b181a88401?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Set Includes', specs: ['Maang Tikka + Nath', 'Meenakari Enamel Work'],
-                description: 'Classic Pakistani kundan tikka paired with a nose ring (nath) featuring hand-set glass stones and vibrant meenakari enamel detailing.'
-            },
-            {
-                id: 'hj-7', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Pakistani Bridal Haar with Pearl Drops', pricePKR: 29500, rating: 4.9, reviews: 33,
-                badge: 'Barat Special', gradient: 'from-pink-100 via-amber-100 to-stone-100',
-                icon: 'crown', iconColor: 'text-pink-800',
-                image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Length & Weight', specs: ['Adjustable Dori Clasp', '118g Gold-Finish'],
-                description: 'Layered Pakistani bridal necklace with kundan centerpiece and hanging pearl drops, designed to sit elegantly for the nikah and rukhsati.'
-            },
-            {
-                id: 'hj-8', portion: 'heavy-jewellery', portionLabel: 'Heavy Jewellery',
-                title: 'Meenakari Chandbali Earrings (Pair)', pricePKR: 9800, rating: 4.7, reviews: 68,
-                badge: 'Eid Favourite', gradient: 'from-emerald-100 via-amber-50 to-rose-50',
-                icon: 'circle-dot', iconColor: 'text-emerald-700',
-                image: 'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=800&h=600&q=80',
-                specLabel: 'Weight & Finish', specs: ['22g Pair • Gold-Tone Meenakari', 'Lightweight Post-Back'],
-                description: 'Crescent chandbali earrings with hand-painted meenakari flowers and tiny pearl fringes, lightweight enough for long Eid and wedding days.'
-            }
-        ];
+        // Products are managed in the admin panel and saved in localStorage.
+        // Each product uses a photo; a gradient + icon fallback sits behind it.
+        let PRODUCTS = [];
+        function reloadProducts() {
+            PRODUCTS = StoreData.getProducts().map(p => ({
+                id: p.id,
+                portion: p.portion,
+                portionLabel: StoreData.PORTION_LABELS[p.portion] || p.portion,
+                title: p.title,
+                pricePKR: Number(p.pricePKR),
+                rating: Number(p.rating) || 4.5,
+                reviews: p.reviews || 0,
+                badge: p.badge || 'New',
+                gradient: StoreData.PORTION_GRADIENTS[p.portion] || 'from-stone-100 to-stone-200',
+                icon: StoreData.PORTION_ICONS[p.portion] || 'sparkles',
+                iconColor: 'text-stone-700',
+                image: p.image || '',
+                specLabel: p.sizeLabel || 'Select Size',
+                specs: p.sizes && p.sizes.length ? p.sizes : ['Standard'],
+                description: p.description || ''
+            }));
+        }
+        reloadProducts();
 
         const PORTIONS = ['shoes', 'clothes', 'light-jewellery', 'heavy-jewellery'];
         const CART_STORAGE_KEY = 'aura_luxe_cart';
@@ -796,20 +596,18 @@
         /**
          * Product photo markup.
          * - The gradient + icon fallback sits at z-index 1 (behind).
-         * - The photo sits at z-index 2 (on top), so it is always visible when it loads.
-         * - If the photo fails, we only hide it (the fallback is already visible behind it).
+         * - The photo sits at z-index 2 (on top).
+         * - If the photo fails, it is hidden and the fallback stays visible.
          */
         function productMediaHTML(product, extraImgClass = '') {
+            const img = product.image
+                ? `<img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.title)}" class="media-img product-photo ${extraImgClass}" onerror="this.style.display='none'">`
+                : '';
             return `
                 <div class="media-fallback bg-gradient-to-br ${product.gradient}">
                     <i data-lucide="${product.icon}" class="w-12 h-12 ${product.iconColor} opacity-60"></i>
                 </div>
-                <img
-                    src="${product.image}"
-                    alt="${escapeHTML(product.title)}"
-                    class="media-img product-photo ${extraImgClass}"
-                    onerror="this.style.display='none'"
-                >
+                ${img}
             `;
         }
 
@@ -938,6 +736,9 @@
 
         function renderStorefront() {
             let totalVisibleProducts = 0;
+
+            // Update the "All Portions" count from live data
+            document.getElementById('count-all').textContent = PRODUCTS.length;
 
             PORTIONS.forEach(portion => {
                 const sectionEl = document.getElementById(`section-${portion}`);
@@ -1100,6 +901,16 @@
             updateCartUI();
         }
 
+        function getCartTotals() {
+            let subtotalPKR = 0;
+            state.cart.forEach(item => {
+                const product = getProduct(item.productId);
+                if (product) subtotalPKR += product.pricePKR * item.qty;
+            });
+            const shippingPKR = subtotalPKR >= 10000 || subtotalPKR === 0 ? 0 : 350;
+            return { subtotalPKR, shippingPKR, totalPKR: subtotalPKR + shippingPKR };
+        }
+
         function updateCartUI() {
             const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
             document.getElementById('cart-badge').textContent = totalQty;
@@ -1128,12 +939,10 @@
             }
 
             checkoutBtn.disabled = false;
-            let subtotalPKR = 0;
 
             container.innerHTML = state.cart.map((item, idx) => {
                 const product = getProduct(item.productId);
                 const itemTotalPKR = product.pricePKR * item.qty;
-                subtotalPKR += itemTotalPKR;
 
                 return `
                     <div class="flex gap-3.5 p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 items-center">
@@ -1160,8 +969,7 @@
                 `;
             }).join('');
 
-            const shippingPKR = subtotalPKR >= 10000 ? 0 : 350;
-            const totalPKR = subtotalPKR + shippingPKR;
+            const { subtotalPKR, shippingPKR, totalPKR } = getCartTotals();
 
             document.getElementById('cart-subtotal').textContent = formatPrice(subtotalPKR);
             document.getElementById('cart-shipping').textContent = shippingPKR === 0 ? 'Free' : formatPrice(shippingPKR);
@@ -1186,7 +994,7 @@
         }
 
         // ==========================================
-        // 8. CHECKOUT
+        // 8. CHECKOUT (saves the order for the admin panel)
         // ==========================================
         function openCheckout() {
             const checkoutModal = document.getElementById('checkout-modal');
@@ -1200,6 +1008,34 @@
             const checkoutModal = document.getElementById('checkout-modal');
             checkoutModal.classList.add('hidden');
             checkoutModal.classList.remove('flex');
+        }
+
+        function placeOrder(customer, phone, address) {
+            const { subtotalPKR, shippingPKR, totalPKR } = getCartTotals();
+            const orderId = StoreData.nextOrderId();
+            const order = {
+                id: orderId,
+                date: new Date().toISOString(),
+                customer,
+                phone,
+                address,
+                items: state.cart.map(item => {
+                    const product = getProduct(item.productId);
+                    return {
+                        productId: item.productId,
+                        title: product.title,
+                        spec: item.selectedSpec,
+                        qty: item.qty,
+                        price: product.pricePKR
+                    };
+                }),
+                shipping: shippingPKR,
+                total: totalPKR,
+                status: 'pending',
+                notes: ''
+            };
+            StoreData.addOrder(order);
+            return orderId;
         }
 
         // ==========================================
@@ -1316,18 +1152,26 @@
 
             document.getElementById('checkout-form').addEventListener('submit', (e) => {
                 e.preventDefault();
-                const orderNum = '#AUR-' + Math.floor(1000 + Math.random() * 9000);
-                document.getElementById('order-id-display').textContent = orderNum;
+                if (state.cart.length === 0) return;
+                const orderId = placeOrder(
+                    document.getElementById('co-name').value.trim(),
+                    document.getElementById('co-phone').value.trim(),
+                    document.getElementById('co-address').value.trim()
+                );
+                document.getElementById('order-id-display').textContent = orderId;
                 document.getElementById('checkout-form').classList.add('hidden');
                 document.getElementById('order-success-view').classList.remove('hidden');
                 state.cart = [];
                 saveCart();
                 updateCartUI();
+                refreshIcons();
             });
 
             document.getElementById('continue-shopping-btn').addEventListener('click', () => {
                 closeCheckout();
                 document.getElementById('checkout-form').reset();
+                document.getElementById('checkout-form').classList.remove('hidden');
+                document.getElementById('order-success-view').classList.add('hidden');
             });
 
             // Close modals with Escape key
